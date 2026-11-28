@@ -484,7 +484,7 @@
     return true;
   }
 
-  // The home title shows the simulated terminal size. Measure the real screen
+  // Every title ends with the simulated terminal size. Measure the real screen
   // instead of hardcoding 80x24; the markup keeps 80x24 for the no-JS document.
   function updateTerminalSize() {
     const title = document.querySelector(".title");
@@ -497,7 +497,7 @@
       last.nodeType !== Node.TEXT_NODE ||
       !/\d+×\d+/.test(last.textContent)
     ) {
-      return; // pages that name the section instead of showing a size
+      return; // defensive: a title without a trailing "cols×rows" size
     }
 
     const width = screen.clientWidth;
