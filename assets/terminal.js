@@ -484,6 +484,72 @@
     return true;
   }
 
+  // The home title shows the simulated terminal size. Measure the real screen
+  // instead of hardcoding 80x24; the markup keeps 80x24 for the no-JS document.
+  function updateTerminalSize() {
+    const title = document.querySelector(".title");
+    const screen = document.getElementById("screen");
+    if (!title || !screen) return;
+
+    const last = title.lastChild;
+    if (
+      !last ||
+      last.nodeType !== Node.TEXT_NODE ||
+      !/\d+×\d+/.test(last.textContent)
+    ) {
+      return; // pages that name the section instead of showing a size
+    }
+
+    const width = screen.clientWidth;
+    const height = screen.clientHeight;
+    if (!width || !height) return; // hidden while paused
+
+    const style = getComputedStyle(screen);
+    const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+
+    const line = screen.querySelector(".line:not(.gap)");
+    const lineStyle = getComputedStyle(line || screen);
+
+    if (!sizeCanvas) sizeCanvas = document.createElement("canvas");
+    const ctx = sizeCanvas.getContext("2d");
+    ctx.font =
+      lineStyle.fontWeight + " " + lineStyle.fontSize + " " + lineStyle.fontFamily;
+    const charWidth = ctx.measureText("M").width || 9;
+
+    let lineHeight = line ? line.getBoundingClientRect().height : 0;
+    if (!lineHeight) {
+      const probe = document.createElement("div");
+      probe.className = "line";
+      probe.textContent = "x";
+      screen.appendChild(probe);
+      lineHeight = probe.getBoundingClientRect().height;
+      probe.remove();
+    }
+    if (!lineHeight) return;
+
+    const cols = Math.max(20, Math.floor((width - padX) / charWidth));
+    const rows = Math.max(5, Math.floor((height - padY) / lineHeight));
+    last.textContent = last.textContent.replace(/\d+×\d+/, cols + "×" + rows);
+  }
+
+  let sizeFrame = 0;
+  let sizeObserver = null;
+  let sizeCanvas = null;
+
+  function scheduleSizeUpdate() {
+    if (sizeFrame) return;
+    sizeFrame = requestAnimationFrame(() => {
+      sizeFrame = 0;
+      updateTerminalSize();
+    });
+  }
+
+  window.addEventListener("resize", scheduleSizeUpdate);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => scheduleSizeUpdate());
+  }
+
   // The screen survives reboots, so its click handler is wired only once and
   // always talks to the session that is currently mounted.
   function wireScreenClick(screen) {
@@ -591,6 +657,7 @@
         : !!force;
     if (paused) ensureReading();
     document.body.classList.toggle("is-paused", paused);
+    if (!paused) scheduleSizeUpdate();
 
     const button = document.querySelector(".dot.min");
     if (button) button.setAttribute("aria-pressed", String(paused));
@@ -612,6 +679,7 @@
         ? !document.body.classList.contains("is-zoomed")
         : !!force;
     document.body.classList.toggle("is-zoomed", zoomed);
+    scheduleSizeUpdate();
     const button = document.querySelector(".dot.zoom");
     if (button) button.setAttribute("aria-pressed", String(zoomed));
     if (!silent) {
@@ -776,6 +844,13 @@
     activeSession = session;
     wireScreenClick(screen);
 
+    // The window grows line by line while the boot animation runs; keep the
+    // title size in step with it instead of waiting for the last line.
+    if (!sizeObserver && "ResizeObserver" in window) {
+      sizeObserver = new ResizeObserver(() => scheduleSizeUpdate());
+      sizeObserver.observe(screen);
+    }
+
     typingSession = { skip: false };
     const isSkipping = () => typingSession !== null && typingSession.skip;
 
@@ -792,6 +867,7 @@
     if (gen !== bootGen) return;
     session.bootHtml = screen.innerHTML;
     mountPrompt(screen, session, true);
+    updateTerminalSize();
     announceReady();
   }
 
