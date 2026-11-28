@@ -48,9 +48,20 @@
     '  <span class="tok-key">contact</span>     how to reach me',
     '  <span class="tok-key">cv</span>          download CV (PDF)',
     '  <span class="tok-key">ls</span>          list sections',
+    '  <span class="tok-key">neofetch</span>    who is this guy?',
     '  <span class="tok-key">clear</span>       clear the screen',
     '  <span class="tok-key">help</span>        show this message',
     '<span class="tok-muted">Tip: <span class="tok-accent">cd projects</span> works too. Use ↑/↓ for history.</span>',
+  ].join("\n");
+
+  const NEOFETCH_HTML = [
+    '<span class="tok-muted">   +------------+</span>   <span class="tok-accent">dmitry@popov.engineer</span>',
+    '<span class="tok-muted">   |  &gt;_        |</span>   <span class="tok-muted">---------------------</span>',
+    '<span class="tok-muted">   |            |</span>   <span class="tok-key">os</span>:     web, static, no build',
+    '<span class="tok-muted">   +------------+</span>   <span class="tok-key">shell</span>:  zsh (simulated)',
+    '                    <span class="tok-key">since</span>:  2019',
+    '                    <span class="tok-key">theme</span>:  light 10-22, dark otherwise',
+    '                    <span class="tok-key">stack</span>:  HTML, CSS, JS',
   ].join("\n");
 
   // Live, reactive check: the OS preference can change while the page is open.
@@ -115,14 +126,18 @@
     return node; // 'out'
   }
 
-  function typeText(target, text, speed) {
+  function typeText(target, text, speed, isSkipping) {
     return new Promise((resolve) => {
-      if (prefersReducedMotion() || !text) {
+      if (prefersReducedMotion() || !text || isSkipping()) {
         target.textContent = text || "";
         return resolve();
       }
       let i = 0;
       const tick = () => {
+        if (isSkipping()) {
+          target.textContent = text;
+          return resolve();
+        }
         target.textContent += text.charAt(i++);
         if (i < text.length) setTimeout(tick, speed);
         else resolve();
@@ -131,11 +146,11 @@
     });
   }
 
-  function typeHtml(target, html) {
+  function typeHtml(target, html, isSkipping) {
     // For 'out' lines we set HTML at once (links and tokens need to be live).
     // Animation is achieved by gradually revealing characters using a temp clone.
     return new Promise((resolve) => {
-      if (prefersReducedMotion() || !html) {
+      if (prefersReducedMotion() || !html || isSkipping()) {
         target.innerHTML = html || "";
         return resolve();
       }
@@ -144,6 +159,10 @@
       // Type plain text first, then swap to formatted html. Cheap and looks fine.
       let i = 0;
       const tick = () => {
+        if (isSkipping()) {
+          target.innerHTML = html;
+          return resolve();
+        }
         target.textContent = fullText.slice(0, ++i);
         if (i < fullText.length) {
           setTimeout(tick, TYPE_SPEED);
@@ -166,7 +185,19 @@
     return c;
   }
 
-  async function playLines(screen, lines, gen) {
+  // Skip support: when the visitor clicks or presses Esc mid-animation, the
+  // rest of the session is rendered at once instead of typed.
+  function renderLineInstantly(node, line) {
+    if (line.kind === "meta") {
+      node.textContent = line.text || "";
+    } else if (line.kind === "cmd") {
+      if (node._cmdSpan) node._cmdSpan.textContent = line.text || "";
+    } else if (line.kind === "out") {
+      node.innerHTML = line.html || "";
+    }
+  }
+
+  async function playLines(screen, lines, gen, isSkipping = () => false) {
     screen.setAttribute("aria-busy", "true");
     try {
       for (let idx = 0; idx < lines.length; idx++) {
@@ -176,26 +207,28 @@
         const node = renderLineNode(line);
         screen.appendChild(node);
 
-        if (line.kind === "gap") {
+        if (isSkipping()) {
+          renderLineInstantly(node, line);
+        } else if (line.kind === "gap") {
           // nothing to type
         } else if (line.kind === "meta") {
           const cursor = appendCursor(node);
-          await typeText(node, line.text || "", META_SPEED);
+          await typeText(node, line.text || "", META_SPEED, isSkipping);
           cursor.remove();
         } else if (line.kind === "cmd") {
           const cursor = appendCursor(node);
-          await typeText(node._cmdSpan, line.text || "", TYPE_SPEED);
+          await typeText(node._cmdSpan, line.text || "", TYPE_SPEED, isSkipping);
           cursor.remove();
         } else if (line.kind === "out") {
           const cursor = appendCursor(node);
-          await typeHtml(node, line.html || "");
+          await typeHtml(node, line.html || "", isSkipping);
           // typeHtml replaces innerHTML, so cursor is gone already
           cursor.remove();
         }
 
         scrollToBottom(screen);
 
-        if (!prefersReducedMotion() && idx < lines.length - 1) {
+        if (!isSkipping() && !prefersReducedMotion() && idx < lines.length - 1) {
           await new Promise((r) => setTimeout(r, LINE_DELAY));
         }
       }
@@ -267,14 +300,27 @@
       return;
     }
     if (cmd === "ls") {
-      printOut(
-        screen,
-        '<span class="tok-key">whoami</span>      ' +
-          '<span class="tok-key">experience</span>  ' +
-          '<span class="tok-key">projects</span>    ' +
-          '<span class="tok-key">contact</span>     ' +
-          '<span class="tok-key">cv</span>'
-      );
+      if (/-[lL]/.test(arg)) {
+        printOut(
+          screen,
+          '<span class="tok-muted">total 5</span>\n' +
+            '<span class="tok-muted">drwxr-xr-x  dmitry  staff</span>  ' +
+            '<span class="tok-key">whoami</span>  ' +
+            '<span class="tok-key">experience</span>  ' +
+            '<span class="tok-key">projects</span>  ' +
+            '<span class="tok-key">contact</span>  ' +
+            '<span class="tok-key">cv</span>'
+        );
+      } else {
+        printOut(
+          screen,
+          '<span class="tok-key">whoami</span>      ' +
+            '<span class="tok-key">experience</span>  ' +
+            '<span class="tok-key">projects</span>    ' +
+            '<span class="tok-key">contact</span>     ' +
+            '<span class="tok-key">cv</span>'
+        );
+      }
       return;
     }
     if (cmd === "clear") {
@@ -308,6 +354,72 @@
       printOut(
         screen,
         '<span class="tok-error">Permission denied:</span> nice try.'
+      );
+      return;
+    }
+    if (cmd === "neofetch") {
+      printOut(screen, NEOFETCH_HTML);
+      return;
+    }
+    if (cmd === "uname") {
+      printOut(
+        screen,
+        '<span class="tok-muted">Web</span> dmitry@popov.engineer ' +
+          '<span class="tok-muted">1.0</span> ' +
+          '<span class="tok-key">static</span>' +
+          (/-a/.test(arg)
+            ? '\n<span class="tok-muted">no kernel here, just HTML</span>'
+            : "")
+      );
+      return;
+    }
+    if (cmd === "history") {
+      const rows = (session.history || []).map(
+        (entry, i) => '  ' + String(i + 1) + '  ' + escapeHtml(entry)
+      );
+      printOut(
+        screen,
+        rows.length
+          ? rows.join("\n")
+          : '<span class="tok-muted">no commands yet</span>'
+      );
+      return;
+    }
+    if (cmd === "cat") {
+      const target = ROUTES[(arg || "").toLowerCase()];
+      if (target) {
+        printOut(
+          screen,
+          '<span class="tok-muted">opening </span><span class="tok-key">' +
+            escapeHtml(arg) +
+            '</span><span class="tok-muted"> ...</span>'
+        );
+        setTimeout(() => navigate(target), 180);
+      } else if (!arg) {
+        printOut(screen, '<span class="tok-error">cat: </span>missing operand');
+      } else {
+        printOut(
+          screen,
+          '<span class="tok-error">cat: ' +
+            escapeHtml(arg) +
+            ':</span> No such file or directory'
+        );
+      }
+      return;
+    }
+    if (cmd === "rm") {
+      printOut(
+        screen,
+        '<span class="tok-error">rm: </span>permission denied: nice try.' +
+          '\n<span class="tok-muted">if you want to wipe something, try </span>' +
+          '<span class="tok-key">clear</span>'
+      );
+      return;
+    }
+    if (cmd === "vim" || cmd === "vi" || cmd === "nano" || cmd === "emacs") {
+      printOut(
+        screen,
+        '<span class="tok-muted">you are already in a terminal — but this one has no editor.</span>'
       );
       return;
     }
@@ -354,6 +466,7 @@
   let bootGen = 0;
   let screenWired = false;
   let readingEl = null;
+  let typingSession = null; // set while the boot animation is running
 
   function announce(message) {
     const status = document.getElementById("terminal-status");
@@ -362,6 +475,13 @@
 
   function terminalWindow() {
     return document.getElementById("main-content");
+  }
+
+  // Click or Esc during the boot animation reveals everything at once.
+  function requestSkip() {
+    if (!typingSession || typingSession.skip) return false;
+    typingSession.skip = true;
+    return true;
   }
 
   // The screen survives reboots, so its click handler is wired only once and
@@ -377,6 +497,7 @@
           openSession();
           return;
         }
+        if (requestSkip()) return;
         const input = activeSession && activeSession.activeInput;
         if (!input) return;
         input.focus();
@@ -418,6 +539,7 @@
     const screen = document.getElementById("screen");
     const win = terminalWindow();
     bootGen++; // stops any typing still in flight
+    typingSession = null;
     if (activeSession) activeSession.activeInput = null;
     togglePause(false, true); // exit and pause are mutually exclusive
     if (document.body.classList.contains("is-zoomed")) toggleZoom(false, true);
@@ -518,8 +640,14 @@
         openSession();
         return;
       }
-      if (ev.key === "Escape" && document.body.classList.contains("is-zoomed")) {
-        toggleZoom(false);
+      if (ev.key === "Escape") {
+        if (requestSkip()) {
+          ev.preventDefault();
+          return;
+        }
+        if (document.body.classList.contains("is-zoomed")) {
+          toggleZoom(false);
+        }
       }
     });
   }
@@ -647,12 +775,20 @@
     const session = { history: [], hIdx: 0, activeInput: null, bootHtml: null };
     activeSession = session;
     wireScreenClick(screen);
+
+    typingSession = { skip: false };
+    const isSkipping = () => typingSession !== null && typingSession.skip;
+
     const lines = (opts && opts.lines) || [];
     const intro = [
       { kind: "meta", text: `Last login: ${formatDate()} on console` },
       { kind: "gap" },
     ];
-    await playLines(screen, intro.concat(lines), gen);
+    try {
+      await playLines(screen, intro.concat(lines), gen, isSkipping);
+    } finally {
+      typingSession = null;
+    }
     if (gen !== bootGen) return;
     session.bootHtml = screen.innerHTML;
     mountPrompt(screen, session, true);

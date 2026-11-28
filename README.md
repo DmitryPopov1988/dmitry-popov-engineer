@@ -38,18 +38,23 @@ session with an interactive prompt that doubles as the navigation.
 
 ## Available terminal commands
 
-Once a page finishes typing, an interactive prompt appears. Supported commands:
+Once a page finishes typing, an interactive prompt appears. Click the screen or
+press Esc to skip the animation and jump straight to the prompt.
 
 - `whoami` / `home` — go to the home page
 - `experience` / `career` — career timeline
 - `projects` / `work` — selected work
 - `contact` / `contacts` — get in touch
 - `cv` / `resume` — download CV
-- `ls` — list sections
+- `ls` — list sections (`ls -l` for the long form)
+- `cat <section>` — open a section (unix flavour of `cd`)
+- `neofetch` — who is this guy?
+- `history` — the commands typed in this session
 - `help`, `?` — show help
 - `clear`, `Ctrl/Cmd+L` — clear the screen
 - `cd <section>` — same as the section name
 - `↑` / `↓` — navigate command history
+- hidden: `rm`, `uname`, `vim` — try them
 
 ## Without JavaScript
 
