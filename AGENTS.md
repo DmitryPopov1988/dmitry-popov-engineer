@@ -38,6 +38,9 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   package, no CSS tile backgrounds). The palette is a soft slate chosen to sit
   close to the site's muted/border/panel tokens; design iterations live in
   git-ignored `.local/icon-lab/gen.py`.
+- **Icons**: the favicon is the terminal prompt (`>_`) on a soft-slate squircle;
+  `apple-touch-icon.png` is the full-bleed square version for iOS, which applies
+  its own mask. Both share the dock's `ICON_PALETTE`.
 - **No-JS**: every page ships a `<noscript>` document with the same content;
   `assets/terminal.js` reuses that markup for pause mode — keep it as the single
   source when editing content.

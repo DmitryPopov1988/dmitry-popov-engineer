@@ -26,13 +26,13 @@
 
     <text x="160" y="390" fill="#7ee787">&gt; stack</text>
     <text x="160" y="432" fill="#c9d1d9">
-      <tspan fill="#79c0ff">backend</tspan>: Java, Spring, PostgreSQL, ActiveMQ
+      <tspan fill="#79c0ff">core</tspan>:    Java, Spring, TypeScript, Node.js
     </text>
     <text x="160" y="468" fill="#c9d1d9">
-      <tspan fill="#79c0ff">web</tspan>:     TypeScript, Node.js, Express
+      <tspan fill="#79c0ff">data</tspan>:    PostgreSQL, MongoDB, Redis
     </text>
     <text x="160" y="504" fill="#c9d1d9">
-      <tspan fill="#79c0ff">infra</tspan>:   Kubernetes, Terraform, Jenkins, Grafana
+      <tspan fill="#79c0ff">ops</tspan>:     Kubernetes, Grafana, OpenSearch
     </text>
   </g>
 

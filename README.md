@@ -19,8 +19,8 @@ session with an interactive prompt that doubles as the navigation.
 │   ├── theme-boot.js         # picks light/dark from the visitor's clock
 │   ├── terminal.js           # typing engine + interactive prompt
 │   ├── desktop.js            # macOS menu bar, dock and inactive-window state
-│   ├── favicon.svg           # `>` glyph favicon
-│   ├── apple-touch-icon.png  # iOS home-screen icon
+│   ├── favicon.svg           # soft-slate `>_` prompt favicon
+│   ├── apple-touch-icon.png  # iOS home-screen icon (full-bleed, 180×180)
 │   ├── manifest.webmanifest  # PWA metadata
 │   ├── fonts/                # self-hosted JetBrains Mono (woff2)
 │   ├── og.svg                # default share image source (1200×630, used by index/404)
@@ -34,6 +34,8 @@ session with an interactive prompt that doubles as the navigation.
 │   ├── cv.html               # CV source (terminal-dark theme, print-optimized)
 │   └── cv.pdf                # CV rendered to PDF (served by the `cv` command)
 ├── CNAME               # custom domain for GitHub Pages
+├── AGENTS.md           # notes/conventions for agents
+├── githooks/pre-commit # secret guard + sitemap lastmod sync
 ├── robots.txt
 ├── sitemap.xml
 └── README.md
@@ -91,8 +93,8 @@ Each traffic light does what its colour suggests:
 
 The page sits on a macOS-style desktop: a wallpaper gradient (follows the
 clock theme), a menu bar (Apple logo, Terminal, File/View/Help and a live
-clock), and a dock with a coloured icon per section. `assets/desktop.js`
-injects the menu bar and turns the section tabs into the dock; without
+clock), and a dock with a single soft-slate SVG icon per section.
+`assets/desktop.js` injects the menu bar and turns the section tabs into the dock; without
 JavaScript the tabs stay as the plain row of chips and the menu bar is
 simply absent. Clicking the wallpaper marks the window inactive (the
 traffic lights grey out). The desktop itself does not scroll: the terminal

@@ -17,7 +17,7 @@
   <text x="600" y="107" text-anchor="middle" font-family="Menlo, monospace" font-size="14" fill="#8b949e">dmitry@popov.engineer &#8212; zsh &#8212; projects</text>
 
   <!-- content -->
-  <g font-family="Menlo, 'JetBrains Mono', monospace" font-size="22">
+  <g font-family="Menlo, 'JetBrains Mono', monospace" font-size="20">
     <text x="160" y="180" fill="#7ee787">&gt; ls projects/</text>
     <text x="160" y="212" fill="#79c0ff">customer-web-apps/ energy-microservices/ banking-core/ this-site/</text>
 
@@ -29,7 +29,7 @@
     <text x="160" y="424" fill="#7ee787">&gt; cat projects/energy-microservices/README.md</text>
     <text x="160" y="456" fill="#d2a8ff">energy-microservices<tspan fill="#8b949e">  &#8212; the platform behind customer journeys</tspan></text>
     <text x="180" y="488" fill="#c9d1d9"><tspan fill="#79c0ff">scale</tspan>:  customer base of 2M+</text>
-    <text x="180" y="516" fill="#c9d1d9"><tspan fill="#79c0ff">stack</tspan>:  Java, Spring Boot, PostgreSQL, Cassandra, K8s</text>
+    <text x="180" y="516" fill="#c9d1d9"><tspan fill="#79c0ff">stack</tspan>:  Java, Spring Boot, PostgreSQL, Cassandra, ActiveMQ, Kubernetes</text>
   </g>
 
   <text x="600" y="605" text-anchor="middle" font-family="Menlo, monospace" font-size="20" fill="#8b949e">dmitry.popov.engineer/projects</text>
