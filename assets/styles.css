@@ -13,14 +13,15 @@
      on a 100%-zoom Retina page 1 CSS px maps to 1 pt. */
   --radius-window: 20px;
   --radius-control: 10px;
-  /* Gap between the expanded window and the viewport edge. */
-  --zoom-inset: 12px;
+  /* Gaps around the window: --menubar-gap is used for the top, the dock
+     clearance and, via --zoom-inset, the side edges too. */
+  --menubar-gap: 8px;
+  --zoom-inset: var(--menubar-gap);
 
   /* Desktop chrome geometry. The terminal's reserved space is derived from
      these, so changing the dock icon size moves the window with it.
      --dock-bottom adds the iPhone home-indicator inset. */
   --menubar-h: 28px;
-  --menubar-gap: 8px;
   --dock-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   --dock-icon: 52px;
   --dock-pad-top: 8px;
@@ -924,7 +925,7 @@ body.dock .terminal {
 /* Full screen: the window sits between the menu bar and the dock. */
 body.is-zoomed .terminal {
   height: auto;
-  inset: calc(var(--menubar-h) + var(--menubar-gap)) 12px
+  inset: calc(var(--menubar-h) + var(--menubar-gap)) var(--zoom-inset)
     calc(
       var(--dock-bottom) + var(--dock-icon) + var(--dock-pad-top) +
         var(--dock-pad-bottom) + var(--dock-border) * 2 + var(--zoom-gap)
@@ -1049,7 +1050,7 @@ body.dock .nav-link:has(+ .nav-link:hover) {
     display: none;
   }
   body.is-zoomed .terminal {
-    inset: calc(var(--menubar-h) + var(--menubar-gap)) 8px
+    inset: calc(var(--menubar-h) + var(--menubar-gap)) var(--zoom-inset)
       calc(
         var(--dock-bottom) + var(--dock-icon) + var(--dock-pad-top) +
           var(--dock-pad-bottom) + var(--dock-border) * 2 + var(--zoom-gap)

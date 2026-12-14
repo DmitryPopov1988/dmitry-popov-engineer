@@ -618,10 +618,11 @@
     typingSession = null;
     if (activeSession) activeSession.activeInput = null;
     togglePause(false, true); // exit and pause are mutually exclusive
-    if (document.body.classList.contains("is-zoomed")) toggleZoom(false, true);
 
     // Keep the window size so the session looks switched off, not shrunk.
-    if (win) {
+    // In full screen the CSS insets keep the size; only the normal window
+    // needs a frozen height when its content is cleared.
+    if (win && !document.body.classList.contains("is-zoomed")) {
       win.style.height = win.offsetHeight + "px";
     }
 

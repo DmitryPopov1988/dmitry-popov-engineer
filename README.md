@@ -83,7 +83,8 @@ itself. There is no manual switch.
 Each traffic light does what its colour suggests:
 
 - **red** — ends the session: prints `logout`, then leaves a blinking cursor and
-  `press any key to reconnect`; any key or a click restarts the session
+  `press any key to reconnect`; any key or a click restarts the session. The
+  window keeps its current size and full-screen state.
 - **yellow** — pauses the terminal and shows the same content as the static page
   (the `<noscript>` document); click again to go back
 - **green** — expands the window to the screen, keeping the menu bar and the

@@ -24,10 +24,11 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
 - **Colours** are tokens in `assets/styles.css`; light/dark is chosen from the
   visitor's local clock in `assets/theme-boot.js` (10:00–22:00 light, otherwise
   dark). There is no manual theme switch and nothing is persisted.
-- **Traffic lights**: red ends the session (blinking cursor + "press any key"),
-  yellow pauses to the static page, green expands the window to the screen while
-  leaving a small margin and keeping the menu bar and the dock visible. All are
-  real buttons with `aria-label`/`aria-pressed`.
+- **Traffic lights**: red ends the session (blinking cursor + "press any key")
+  and keeps the current window size, including full screen; yellow pauses to the
+  static page; green expands the window to the screen while keeping 8px gaps and
+  the menu bar and dock visible. All are real buttons with
+  `aria-label`/`aria-pressed`.
 - **Desktop pack**: `assets/desktop.js` adds `body.dock`, injects the menu bar
   (File/View/Help + live clock) and gives dock items icons. The dock CSS lives
   under `body.dock`, so without JS the tabs stay the plain chip nav. The menu
