@@ -33,6 +33,11 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   under `body.dock`, so without JS the tabs stay the plain chip nav. The menu
   bar is `position: fixed`; the terminal's reserved space comes from the
   `--menubar-h`, `--dock-*` and `--zoom-gap` custom properties in `styles.css`.
+  Dock icons are self-contained single-palette squircle SVGs built at runtime
+  from `SQUIRCLE` + `ICON_STYLES` + `ICON_PALETTE` in `desktop.js` (no icon
+  package, no CSS tile backgrounds). The palette is a soft slate chosen to sit
+  close to the site's muted/border/panel tokens; design iterations live in
+  git-ignored `.local/icon-lab/gen.py`.
 - **No-JS**: every page ships a `<noscript>` document with the same content;
   `assets/terminal.js` reuses that markup for pause mode — keep it as the single
   source when editing content.

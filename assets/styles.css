@@ -22,7 +22,6 @@
   --menubar-h: 28px;
   --dock-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   --dock-icon: 52px;
-  --dock-svg: 26px;
   --dock-pad-top: 8px;
   --dock-pad-bottom: 10px;
   --dock-pad-x: 10px;
@@ -982,7 +981,6 @@ body.dock .nav-link {
   border: 0;
   border-radius: 13px;
   background: transparent;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
   transform-origin: bottom center;
   transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.3, 1.2);
 }
@@ -990,12 +988,10 @@ body.dock .nav-link::before {
   content: none;
 }
 
-body.dock .nav-link svg {
-  width: var(--dock-svg);
-  height: var(--dock-svg);
+body.dock .dock-icon {
+  width: 100%;
+  height: 100%;
   display: block;
-  color: #fff;
-  margin: auto;
 }
 
 body.dock .dock-label {
@@ -1033,20 +1029,9 @@ body.dock .nav-link[aria-current="page"]::after {
   opacity: 0.75;
 }
 
-body.dock .nav-link.dock-whoami {
-  background: linear-gradient(180deg, #4f9cff, #2f6fe0);
-}
-body.dock .nav-link.dock-experience {
-  background: linear-gradient(180deg, #ffb340, #e08300);
-}
-body.dock .nav-link.dock-projects {
-  background: linear-gradient(180deg, #4fd06a, #22a04a);
-}
-body.dock .nav-link.dock-contact {
-  background: linear-gradient(180deg, #c07cff, #8b4be0);
-}
-body.dock .nav-link.dock-cv {
-  background: linear-gradient(180deg, #ff6b6b, #d63a3a);
+body.dock .nav-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
 }
 
 body.dock .nav-link:hover {
@@ -1062,7 +1047,6 @@ body.dock .nav-link:has(+ .nav-link:hover) {
 @media (max-width: 600px) {
   :root {
     --dock-icon: 46px;
-    --dock-svg: 22px;
     --dock-gap: 16px;
     --zoom-gap: 8px;
   }
