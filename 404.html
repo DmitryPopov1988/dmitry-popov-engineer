@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="color-scheme" content="dark" />
+  <title>404 — Dmitry Popov</title>
+  <meta name="description" content="Page not found on dmitry.popov.engineer." />
+  <meta name="robots" content="noindex" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dmitry.popov.engineer/" />
+  <meta property="og:title" content="404 — Dmitry Popov" />
+  <meta property="og:description" content="Page not found on dmitry.popov.engineer." />
+  <meta property="og:site_name" content="dmitry.popov.engineer" />
+  <meta property="og:image" content="https://dmitry.popov.engineer/assets/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Terminal window: whoami — Dmitry Popov, Senior Software Engineer." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="404 — Dmitry Popov" />
+  <meta name="twitter:description" content="Page not found on dmitry.popov.engineer." />
+  <meta name="twitter:image" content="https://dmitry.popov.engineer/assets/og.png" />
+  <meta name="twitter:image:alt" content="Terminal window: whoami — Dmitry Popov, Senior Software Engineer." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/manifest.webmanifest" />
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <script src="assets/theme-boot.js"></script>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="preload" as="font" href="assets/fonts/JetBrainsMono-Regular.woff2"
+        type="font/woff2" crossorigin />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="terminal-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="terminal" aria-label="Terminal session">
+    <h1 class="visually-hidden">Page not found — Dmitry Popov</h1>
+    <div class="topbar">
+      <div class="dots">
+        <button class="dot close" type="button" aria-label="End session">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.7 3.7 8.3 8.3M8.3 3.7 3.7 8.3"/></svg>
+        </button>
+        <button class="dot min" type="button" aria-label="Pause session" aria-pressed="false">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.4 6h5.2"/></svg>
+        </button>
+        <button class="dot zoom" type="button" aria-label="Full screen" aria-pressed="false">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.8 3.6h3.6v3.6z"/><path d="M7.2 8.4H3.6V4.8z"/></svg>
+        </button>
+      </div>
+      <div class="title"><svg class="title-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 3.4a1.1 1.1 0 0 1 1.1-1.1h1.9l1 1.2h4.8a1.1 1.1 0 0 1 1.1 1.1v4.5a1.1 1.1 0 0 1-1.1 1.1H2.7a1.1 1.1 0 0 1-1.1-1.1z"/></svg> <span class="title-text">dmitry@popov.engineer — zsh — 404 — <span class="title-size">80×24</span></span></div>
+    </div>
+    <div id="screen" class="screen" role="region" aria-label="Terminal output"></div>
+  </main>
+
+  <noscript>
+    <article class="fallback">
+      <h1>Page not found</h1>
+      <p class="fallback-note">This site normally runs as an interactive terminal — here is a plain document.</p>
+      <p>The page you requested does not exist.</p>
+      <p>Try the <a href="/">home page</a>, <a href="experience.html">experience</a>, <a href="projects.html">projects</a> or <a href="contact.html">contact</a>.</p>
+    </article>
+  </noscript>
+
+  <nav class="site-nav" aria-label="Site sections">
+    <a class="nav-link" href="/" data-icon="whoami">whoami</a>
+    <a class="nav-link" href="experience.html" data-icon="experience">experience</a>
+    <a class="nav-link" href="projects.html" data-icon="projects">projects</a>
+    <a class="nav-link" href="contact.html" data-icon="contact">contact</a>
+    <a class="nav-link" href="assets/cv.pdf" data-icon="cv" download="Dmitry_Popov_CV.pdf">cv ↓</a>
+  </nav>
+
+  <script src="assets/terminal.js"></script>
+  <script>
+    bootTerminal({
+      page: "404",
+      lines: [
+        { kind: "cmd", text: "cd " + (location.pathname || "/?") },
+        { kind: "out", html: '<span class="tok-error">cd: no such file or directory:</span> ' + escapeHtml(location.pathname || "/?") },
+        { kind: "gap" },
+        { kind: "out", html: '<span class="tok-muted">try </span><span class="tok-key">whoami</span><span class="tok-muted">, </span><span class="tok-key">experience</span><span class="tok-muted">, </span><span class="tok-key">projects</span><span class="tok-muted">, </span><span class="tok-key">contact</span><span class="tok-muted"> or </span><span class="tok-key">help</span>' }
+      ]
+    });
+  </script>
+  <script src="assets/desktop.js"></script>
+</body>
+</html>
