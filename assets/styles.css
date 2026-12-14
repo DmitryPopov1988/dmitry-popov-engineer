@@ -20,14 +20,15 @@
      these, so changing the dock icon size moves the window with it.
      --dock-bottom adds the iPhone home-indicator inset. */
   --menubar-h: 28px;
+  --menubar-gap: 8px;
   --dock-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   --dock-icon: 52px;
   --dock-pad-top: 8px;
   --dock-pad-bottom: 10px;
   --dock-pad-x: 10px;
   --dock-border: 1px;
-  --dock-gap: 14px;
-  --zoom-gap: 12px;
+  --dock-gap: var(--menubar-gap);
+  --zoom-gap: var(--menubar-gap);
 
   /* One palette definition: light-dark(light, dark) resolves against the
      element's used color-scheme, so the light theme is just a scheme flip. */
@@ -764,11 +765,6 @@ body {
   transition: transform 0.2s ease;
 }
 
-body.is-zoomed .menubar {
-  transform: translateY(-100%);
-  visibility: hidden;
-}
-
 .menubar .apple {
   display: inline-flex;
   align-items: center;
@@ -913,7 +909,7 @@ body.dock {
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-  padding-top: calc(var(--menubar-h) + 12px);
+  padding-top: calc(var(--menubar-h) + var(--menubar-gap));
   padding-bottom: calc(
     var(--dock-bottom) + var(--dock-icon) + var(--dock-pad-top) +
       var(--dock-pad-bottom) + var(--dock-border) * 2 + var(--dock-gap)
@@ -925,10 +921,10 @@ body.dock .terminal {
   max-height: none;
 }
 
-/* Full screen: the window still sits above the dock, sized from its inset. */
+/* Full screen: the window sits between the menu bar and the dock. */
 body.is-zoomed .terminal {
   height: auto;
-  inset: 12px 12px
+  inset: calc(var(--menubar-h) + var(--menubar-gap)) 12px
     calc(
       var(--dock-bottom) + var(--dock-icon) + var(--dock-pad-top) +
         var(--dock-pad-bottom) + var(--dock-border) * 2 + var(--zoom-gap)
@@ -1047,15 +1043,13 @@ body.dock .nav-link:has(+ .nav-link:hover) {
 @media (max-width: 600px) {
   :root {
     --dock-icon: 46px;
-    --dock-gap: 16px;
-    --zoom-gap: 8px;
   }
   .menubar .menu,
   .menubar .app-name {
     display: none;
   }
   body.is-zoomed .terminal {
-    inset: 8px 8px
+    inset: calc(var(--menubar-h) + var(--menubar-gap)) 8px
       calc(
         var(--dock-bottom) + var(--dock-icon) + var(--dock-pad-top) +
           var(--dock-pad-bottom) + var(--dock-border) * 2 + var(--zoom-gap)

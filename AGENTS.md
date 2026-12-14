@@ -26,13 +26,14 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   dark). There is no manual theme switch and nothing is persisted.
 - **Traffic lights**: red ends the session (blinking cursor + "press any key"),
   yellow pauses to the static page, green expands the window to the screen while
-  leaving a small margin and keeping the dock visible. All are real buttons with
-  `aria-label`/`aria-pressed`.
+  leaving a small margin and keeping the menu bar and the dock visible. All are
+  real buttons with `aria-label`/`aria-pressed`.
 - **Desktop pack**: `assets/desktop.js` adds `body.dock`, injects the menu bar
   (File/View/Help + live clock) and gives dock items icons. The dock CSS lives
   under `body.dock`, so without JS the tabs stay the plain chip nav. The menu
   bar is `position: fixed`; the terminal's reserved space comes from the
-  `--menubar-h`, `--dock-*` and `--zoom-gap` custom properties in `styles.css`.
+  `--menubar-h`, `--menubar-gap`, `--dock-*` and `--zoom-gap` custom
+  properties in `styles.css`.
   Dock icons are self-contained single-palette squircle SVGs built at runtime
   from `SQUIRCLE` + `ICON_STYLES` + `ICON_PALETTE` in `desktop.js` (no icon
   package, no CSS tile backgrounds). The palette is a soft slate chosen to sit

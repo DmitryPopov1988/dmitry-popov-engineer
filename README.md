@@ -86,7 +86,7 @@ Each traffic light does what its colour suggests:
   `press any key to reconnect`; any key or a click restarts the session
 - **yellow** — pauses the terminal and shows the same content as the static page
   (the `<noscript>` document); click again to go back
-- **green** — expands the window to the screen, keeping a small margin and the
+- **green** — expands the window to the screen, keeping the menu bar and the
   dock visible; `Esc` or a second click restores it
 
 ## Desktop
