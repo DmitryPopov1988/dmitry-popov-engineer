@@ -22,6 +22,7 @@ session with an interactive prompt that doubles as the navigation.
 │   ├── favicon.svg           # soft-slate `>_` prompt favicon
 │   ├── apple-touch-icon.png  # iOS home-screen icon (full-bleed, 180×180)
 │   ├── manifest.webmanifest  # PWA metadata
+│   ├── noise.png             # subtle wallpaper grain (light/dark)
 │   ├── fonts/                # self-hosted JetBrains Mono (woff2)
 │   ├── og.svg                # default share image source (1200×630, used by index/404)
 │   ├── og.png                # rendered default share image
@@ -92,9 +93,10 @@ Each traffic light does what its colour suggests:
 
 ## Desktop
 
-The page sits on a macOS-style desktop: a wallpaper gradient (follows the
-clock theme), a menu bar (Apple logo, Terminal, File/View/Help and a live
-clock), and a dock with a single soft-slate SVG icon per section.
+The page sits on a macOS-style desktop: a wallpaper gradient with a subtle
+grain (follows the clock theme), a menu bar (Apple logo, Terminal, File/View/Help and a live
+clock), and a dock with single-palette SVG icons that adapt to the theme
+(soft slate in dark, blue-steel in light).
 `assets/desktop.js` injects the menu bar and turns the section tabs into the dock; without
 JavaScript the tabs stay as the plain row of chips and the menu bar is
 simply absent. Clicking the wallpaper marks the window inactive (the

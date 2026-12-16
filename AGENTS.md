@@ -35,14 +35,18 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   bar is `position: fixed`; the terminal's reserved space comes from the
   `--menubar-h`, `--menubar-gap`, `--dock-*` and `--zoom-gap` custom
   properties in `styles.css`.
-  Dock icons are self-contained single-palette squircle SVGs built at runtime
-  from `SQUIRCLE` + `ICON_STYLES` + `ICON_PALETTE` in `desktop.js` (no icon
-  package, no CSS tile backgrounds). The palette is a soft slate chosen to sit
-  close to the site's muted/border/panel tokens; design iterations live in
-  git-ignored `.local/icon-lab/gen.py`.
+  Dock icons are self-contained squircle SVGs built at runtime from
+  `SQUIRCLE` + `ICON_STYLES` in `desktop.js` (no icon package, no CSS tile
+  backgrounds). Their gradient colors come from `--dock-icon-top/mid/bottom`
+  CSS variables: soft slate in the dark theme, a cooler blue-steel in the light
+  theme. Design iterations live in git-ignored `.local/icon-lab/gen.py`.
+  The dock uses its original frosted panel (no rim/pointer specular); the menu
+  bar has an extra CSS glass layer, and the wallpaper uses the
+  `assets/noise.png` grain tile. This is not full WebGL Liquid Glass, which was
+  reverted.
 - **Icons**: the favicon is the terminal prompt (`>_`) on a soft-slate squircle;
   `apple-touch-icon.png` is the full-bleed square version for iOS, which applies
-  its own mask. Both share the dock's `ICON_PALETTE`.
+  its own mask. The favicon uses the dark-theme soft-slate palette.
 - **No-JS**: every page ships a `<noscript>` document with the same content;
   `assets/terminal.js` reuses that markup for pause mode — keep it as the single
   source when editing content.
