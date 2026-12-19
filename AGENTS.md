@@ -2,8 +2,8 @@
 
 Static, no-build, terminal-themed personal site: plain HTML, CSS and JavaScript.
 No package manager, no bundler, no test runner. Deployed to GitHub Pages from
-`main` (custom domain `dmitry.popov.engineer`). Verification is done with
-local, git-ignored headless-Chrome scripts in `.local/` — see `.local/plan.md`.
+`main` (custom domain `dmitry.popov.engineer`). Verification uses local
+headless-Chrome scripts kept outside the repository.
 
 ## Run locally
 
@@ -13,11 +13,9 @@ python3 -m http.server 5173 --bind 127.0.0.1
 ```
 
 `http.server` is Python's standard library — nothing to install. Any static
-server works (`npx serve -l 5173`, `php -S 127.0.0.1:5173`, Live Server).
-
-A server is required for a faithful preview: routes in `assets/terminal.js`, the
-home nav and the 404 `<base>` are root-absolute, so `file://` breaks navigation.
-Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
+server works. A server is required for a faithful preview: routes in
+`assets/terminal.js`, the home nav and the 404 `<base>` are root-absolute, so
+`file://` breaks navigation. Stop with `Ctrl+C`.
 
 ## Conventions worth knowing
 
@@ -38,10 +36,11 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   The dock is a glass capsule of text links (`.site-nav.dock-glass` /
   `.dock-link`) with a sliding lens and a separated CV action. `assets/dock.js`
   positions the lens and initializes `createLiquidGlass` from the vendored MIT
-  `assets/liquid-glass.js`; refraction works only in Chromium, while Safari and
-  Firefox fall back to `backdrop-filter: blur()`. The menu bar keeps its CSS
-  glass layer and the wallpaper uses the `assets/noise.png` grain tile plus two
-  soft glow gradients.
+  `assets/liquid-glass.js`; refraction is enabled only when `CSS.supports()`
+  accepts an SVG filter in `backdrop-filter` and a Blink guard is present
+  (WebKit/Gecko parse the syntax but do not render it), otherwise the blur
+  fallback is used. The menu bar keeps its CSS glass layer and the wallpaper
+  uses the `assets/noise.png` grain tile plus two soft glow gradients.
 - **Icons**: the favicon is the terminal prompt (`>_`) on a soft-slate squircle;
   `apple-touch-icon.png` is the full-bleed square version for iOS, which applies
   its own mask. The favicon uses the dark-theme soft-slate palette.
@@ -55,14 +54,8 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   / `data-light-until` on `<html>`), and the terminal size is the
   `.title-size` span in the title markup (the `80×24` there is the no-JS value).
 - **`sitemap.xml`**: bump `lastmod` for changed pages. `githooks/pre-commit`
-  does it automatically once enabled with `git config core.hooksPath githooks`
-  (the hook also scans staged lines for secrets).
-- **`assets/cv.pdf`** is rendered from `assets/cv.html`; after editing the CV:
-
-  ```bash
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-    --headless=new --print-to-pdf="assets/cv.pdf" --no-pdf-header-footer \
-    "file://$PWD/assets/cv.html"
-  ```
-
-  In a sandboxed shell add `--no-sandbox --disable-gpu`.
+  does it automatically once enabled with `git config core.hooksPath githooks`;
+  the hook also scans staged lines for secrets and runs
+  `githooks/check-content.py` for role/years/stack drift.
+- **`assets/cv.pdf`** is rendered from `assets/cv.html` with
+  `scripts/build-cv.sh`; `scripts/build-og.sh` renders the share images.

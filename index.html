@@ -90,7 +90,7 @@
       </div>
       <div class="title"><svg class="title-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.6 3.4a1.1 1.1 0 0 1 1.1-1.1h1.9l1 1.2h4.8a1.1 1.1 0 0 1 1.1 1.1v4.5a1.1 1.1 0 0 1-1.1 1.1H2.7a1.1 1.1 0 0 1-1.1-1.1z"/></svg> <span class="title-text">dmitry@popov.engineer — zsh — whoami — <span class="title-size">80×24</span></span></div>
     </div>
-    <div id="screen" class="screen" role="region" aria-label="Terminal output"></div>
+    <div id="screen" class="screen" role="log" aria-label="Terminal output"></div>
   </main>
 
   <noscript>
@@ -113,7 +113,7 @@
       <h2>Focus</h2>
       <ul>
         <li>Distributed systems that stay up at 3am.</li>
-        <li>Observability before it’s an incident, not after.</li>
+        <li>Observability before it’s an incident, <span class="nowrap">not after</span>.</li>
         <li><span class="nowrap">AI-assisted</span> development workflows that survive code review.</li>
       </ul>
 
@@ -163,7 +163,7 @@
 
         { kind: "cmd", text: "focus" },
         { kind: "out", html: '  - distributed systems that stay up at 3am' },
-        { kind: "out", html: '  - observability before it’s an incident, not after' },
+        { kind: "out", html: '  - observability before it’s an incident, <span class="nowrap">not after</span>' },
         { kind: "out", html: '  - <span class="nowrap">AI-assisted</span> dev workflows that survive code review' },
         { kind: "gap" },
 

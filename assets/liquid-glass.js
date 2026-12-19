@@ -7,8 +7,33 @@
  *
  * Chromium only. Safari/Firefox fall back to regular backdrop-filter: blur().
  *
- * @see https://github.com/rizzytoday/liquid-glass
- * @license MIT
+ * Vendored from rizroze/liquid-glass (MIT):
+ * https://github.com/rizroze/liquid-glass
+ * Source commit: 841af14fb3eb9653d24aacf4eb049c9f389db1ef (2026-09-04)
+ * Copied to this repo: 2026-12-20
+ * Local patch: capability detection via CSS.supports(), guarded against WebKit/Gecko
+ * false positives; fallback stays blur().
+ *
+ * MIT License
+ * Copyright (c) 2026 Riz Roze
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
  */
 function resolveConfig(el, opts) {
   const rect = el.getBoundingClientRect();
@@ -30,7 +55,22 @@ function resolveConfig(el, opts) {
     displace: opts.displaceBlur ?? 0
   };
 }
-const isChromium = typeof navigator !== "undefined" && /Chrome\//.test(navigator.userAgent);
+/* Kept as `isChromium` for upstream API compatibility, but this is a capability
+   check first: only engines that accept an SVG filter reference in
+   backdrop-filter get refraction. CSS.supports() alone false-positives in
+   WebKit/Gecko, where url() parses but never renders, so require a Blink hint
+   too. Everything else takes the blur fallback. */
+const supportsBackdropFilterUrl =
+  typeof CSS !== "undefined" &&
+  typeof CSS.supports === "function" &&
+  CSS.supports("backdrop-filter", "url(#liquid-glass-probe)");
+const blinkBrands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+const hasBlinkBrand = blinkBrands.some(({ brand }) =>
+  /Chromium|Google Chrome|Microsoft Edge|Opera|Brave/.test(brand)
+);
+const hasBlinkGlobal =
+  typeof window.chrome === "object" && !/Apple/i.test(navigator.vendor || "");
+const isChromium = supportsBackdropFilterUrl && (hasBlinkBrand || hasBlinkGlobal);
 const _mapCache = /* @__PURE__ */ new Map();
 function buildDisplacementMap(c) {
   const key = `${c.width}:${c.height}:${c.radius}:${c.scale}:${c.border}:${c.blur}:${c.lightness}:${c.alpha}`;

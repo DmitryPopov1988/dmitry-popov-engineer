@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /assets/cv.html
 
 Sitemap: https://dmitry.popov.engineer/sitemap.xml

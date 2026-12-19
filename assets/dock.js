@@ -59,6 +59,8 @@ if (dock) {
       : "fallback";
   } catch (error) {
     document.documentElement.dataset.dockGlass = "fallback";
+    dock.style.removeProperty("backdrop-filter");
+    dock.style.removeProperty("-webkit-backdrop-filter");
     console.error("Liquid glass setup failed", error);
   }
 }

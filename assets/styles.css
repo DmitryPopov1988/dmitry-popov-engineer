@@ -40,7 +40,7 @@
   --border: light-dark(#d0d7de, #30363d);
   --text: light-dark(#1f2328, #c9d1d9);
   --muted: light-dark(#4b5563, #a7b3c2);
-  --prompt: light-dark(#1a7f37, #7ee787);
+  --prompt: light-dark(#116329, #7ee787);
   --link: light-dark(#0969da, #58a6ff);
   --key: var(--link);
   --string: var(--muted);
@@ -421,6 +421,7 @@ body.is-paused .terminal .visually-hidden {
   overflow-y: auto;
   flex: 1;
   scroll-behavior: smooth;
+  hyphens: none;
 }
 
 .screen::-webkit-scrollbar {

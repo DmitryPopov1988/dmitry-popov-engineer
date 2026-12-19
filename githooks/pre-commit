@@ -7,8 +7,10 @@
 # lines of the staged diff are scanned, so previously committed content never
 # re-triggers the check.
 #
-# It also refreshes sitemap.xml <lastmod> for any staged page that appears in
-# the sitemap, and stages the result, so the date is never forgotten.
+# It also checks that the canonical role, years and stack facts still agree
+# across the terminal lines, the <noscript> fallback and assets/cv.html, and
+# refreshes sitemap.xml <lastmod> for any staged page that appears in the
+# sitemap, staging the result so the date is never forgotten.
 #
 # Install once per clone:
 #   git config core.hooksPath githooks
@@ -53,6 +55,9 @@ if [ -n "$hits" ]; then
   printf '    git commit --no-verify\n\n'
   exit 1
 fi
+
+# --- keep key personal facts in sync across page, noscript and CV ----------
+python3 githooks/check-content.py || exit 1
 
 # --- keep sitemap.xml <lastmod> in sync with the staged pages --------------
 # Only pages listed in the sitemap count; 404.html and assets are not in it.
