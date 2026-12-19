@@ -77,7 +77,7 @@
       <section>
         <h2>Senior Software Engineer (Backend / Full-Stack)</h2>
         <p>Godel Technologies Europe (Poland) · <time datetime="2019-01">January 2019</time> — <time datetime="2026-04">April 2026</time></p>
-        <p>Outsourcing engineer embedded in cross-functional teams delivering high-load production systems for UK-based enterprise clients.</p>
+        <p>Outsourcing engineer embedded in cross-functional teams delivering <span class="nowrap">high-load</span> production systems for UK-based enterprise clients.</p>
 
         <h3>UK FinTech / Insurance · <time datetime="2024-04">April 2024</time> — <time datetime="2026-04">April 2026</time></h3>
         <ul>
@@ -90,7 +90,7 @@
         <ul>
           <li>Designed and developed distributed, microservices-based backend services handling a customer base of 2M+.</li>
           <li>Owned several core business domains end-to-end, from design to production support.</li>
-          <li>Delivered high-availability services through containerised deployments and automated CI/CD pipelines.</li>
+          <li>Delivered <span class="nowrap">high-availability</span> services through containerised deployments and automated CI/CD pipelines.</li>
           <li>Integrated with third-party providers; designed monitoring dashboards, notification workflows and customer-facing email templates.</li>
         </ul>
       </section>
@@ -100,12 +100,14 @@
     </article>
   </noscript>
 
-  <nav class="site-nav" aria-label="Site sections">
-    <a class="nav-link" href="/" data-icon="whoami">whoami</a>
-    <a class="nav-link" href="experience.html" data-icon="experience" aria-current="page">experience</a>
-    <a class="nav-link" href="projects.html" data-icon="projects">projects</a>
-    <a class="nav-link" href="contact.html" data-icon="contact">contact</a>
-    <a class="nav-link" href="assets/cv.pdf" data-icon="cv" download="Dmitry_Popov_CV.pdf">cv ↓</a>
+  <nav class="site-nav dock-glass" aria-label="Site sections">
+    <span class="dock-lens" aria-hidden="true"></span>
+    <a class="dock-link" href="/">whoami</a>
+    <a class="dock-link" href="experience.html" aria-current="page">experience</a>
+    <a class="dock-link" href="projects.html">projects</a>
+    <a class="dock-link" href="contact.html">contact</a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <a class="dock-link" href="assets/cv.pdf" download="Dmitry_Popov_CV.pdf">cv ↓</a>
   </nav>
 
   <script src="assets/terminal.js"></script>
@@ -122,7 +124,7 @@
         { kind: "gap" },
 
         { kind: "out", html: '<span class="tok-accent">Senior Software Engineer (Backend / Full-Stack)</span>  <span class="tok-muted">@ Godel Technologies Europe (Poland)</span>      <span class="tok-key">01/2019 — 04/2026</span>' },
-        { kind: "out", html: '  <span class="tok-muted">Outsourcing engineer embedded in cross-functional teams delivering high-load production systems for UK-based enterprise clients.</span>' },
+        { kind: "out", html: '  <span class="tok-muted">Outsourcing engineer embedded in cross-functional teams delivering <span class="nowrap">high-load</span> production systems for UK-based enterprise clients.</span>' },
         { kind: "gap" },
 
         { kind: "out", html: '  <span class="tok-string">04/2024 — 04/2026</span>  <span class="tok-muted">— UK FinTech / Insurance domain</span>' },
@@ -134,7 +136,7 @@
         { kind: "out", html: '  <span class="tok-string">01/2019 — 04/2024</span>  <span class="tok-muted">— UK Energy Market domain</span>' },
         { kind: "out", html: '    - Designed and developed distributed, microservices-based backend services handling a customer base of 2M+.' },
         { kind: "out", html: '    - Owned several core business domains end-to-end, from design to production support.' },
-        { kind: "out", html: '    - Delivered high-availability services through containerised deployments and automated CI/CD pipelines.' },
+        { kind: "out", html: '    - Delivered <span class="nowrap">high-availability</span> services through containerised deployments and automated CI/CD pipelines.' },
         { kind: "out", html: '    - Integrated with third-party providers; designed monitoring dashboards, notification workflows and customer-facing email templates.' },
         { kind: "gap" },
 
@@ -150,5 +152,6 @@
     });
   </script>
   <script src="assets/desktop.js"></script>
+  <script type="module" src="assets/dock.js"></script>
 </body>
 </html>

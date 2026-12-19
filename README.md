@@ -18,7 +18,10 @@ session with an interactive prompt that doubles as the navigation.
 │   ├── styles.css            # shared stylesheet (dark + light palettes)
 │   ├── theme-boot.js         # picks light/dark from the visitor's clock
 │   ├── terminal.js           # typing engine + interactive prompt
-│   ├── desktop.js            # macOS menu bar, dock and inactive-window state
+│   ├── desktop.js            # macOS menu bar and inactive-window state
+│   ├── dock.js               # dock lens + liquid-glass setup (module)
+│   ├── liquid-glass.js       # vendored rizroze/liquid-glass (MIT)
+│   ├── liquid-glass.LICENSE  # license for the vendored library
 │   ├── favicon.svg           # soft-slate `>_` prompt favicon
 │   ├── apple-touch-icon.png  # iOS home-screen icon (full-bleed, 180×180)
 │   ├── manifest.webmanifest  # PWA metadata
@@ -94,12 +97,15 @@ Each traffic light does what its colour suggests:
 ## Desktop
 
 The page sits on a macOS-style desktop: a wallpaper gradient with a subtle
-grain (follows the clock theme), a menu bar (Apple logo, Terminal, File/View/Help and a live
-clock), and a dock with single-palette SVG icons that adapt to the theme
-(soft slate in dark, blue-steel in light).
-`assets/desktop.js` injects the menu bar and turns the section tabs into the dock; without
-JavaScript the tabs stay as the plain row of chips and the menu bar is
-simply absent. Clicking the wallpaper marks the window inactive (the
+grain and two soft color glows (follows the clock theme), a menu bar (Apple
+logo, Terminal, File/View/Help and a live clock), and a glass capsule dock with
+text links, a sliding active lens and a separated CV action.
+`assets/desktop.js` injects the menu bar and activates the dock; `assets/dock.js`
+animates the lens and, on Chromium, adds SVG refraction via
+[rizroze/liquid-glass](https://github.com/rizroze/liquid-glass) (MIT, license in
+`assets/liquid-glass.LICENSE`). Safari and Firefox fall back to a blurred
+glass panel. Without JavaScript the nav stays as a plain row of chips and the
+menu bar is simply absent. Clicking the wallpaper marks the window inactive (the
 traffic lights grey out). The desktop itself does not scroll: the terminal
 fills the space between the menu bar and the dock, and only its own screen
 scrolls inside.

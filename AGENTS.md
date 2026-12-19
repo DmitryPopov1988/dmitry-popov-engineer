@@ -30,20 +30,18 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   the menu bar and dock visible. All are real buttons with
   `aria-label`/`aria-pressed`.
 - **Desktop pack**: `assets/desktop.js` adds `body.dock`, injects the menu bar
-  (File/View/Help + live clock) and gives dock items icons. The dock CSS lives
-  under `body.dock`, so without JS the tabs stay the plain chip nav. The menu
-  bar is `position: fixed`; the terminal's reserved space comes from the
-  `--menubar-h`, `--menubar-gap`, `--dock-*` and `--zoom-gap` custom
-  properties in `styles.css`.
-  Dock icons are self-contained squircle SVGs built at runtime from
-  `SQUIRCLE` + `ICON_STYLES` in `desktop.js` (no icon package, no CSS tile
-  backgrounds). Their gradient colors come from `--dock-icon-top/mid/bottom`
-  CSS variables: soft slate in the dark theme, a cooler blue-steel in the light
-  theme. Design iterations live in git-ignored `.local/icon-lab/gen.py`.
-  The dock uses its original frosted panel (no rim/pointer specular); the menu
-  bar has an extra CSS glass layer, and the wallpaper uses the
-  `assets/noise.png` grain tile. This is not full WebGL Liquid Glass, which was
-  reverted.
+  (File/View/Help + live clock) and tracks the inactive window. The dock CSS
+  lives under `body.dock`, so without JS the nav stays a plain row of text
+  chips. The menu bar is `position: fixed`; the terminal's reserved space comes
+  from the `--menubar-h`, `--menubar-gap`, `--dock-*` and `--zoom-gap` custom
+  properties in `styles.css` (`--dock-height` is the item height).
+  The dock is a glass capsule of text links (`.site-nav.dock-glass` /
+  `.dock-link`) with a sliding lens and a separated CV action. `assets/dock.js`
+  positions the lens and initializes `createLiquidGlass` from the vendored MIT
+  `assets/liquid-glass.js`; refraction works only in Chromium, while Safari and
+  Firefox fall back to `backdrop-filter: blur()`. The menu bar keeps its CSS
+  glass layer and the wallpaper uses the `assets/noise.png` grain tile plus two
+  soft glow gradients.
 - **Icons**: the favicon is the terminal prompt (`>_`) on a soft-slate squircle;
   `apple-touch-icon.png` is the full-bleed square version for iOS, which applies
   its own mask. The favicon uses the dark-theme soft-slate palette.
@@ -56,7 +54,6 @@ Stop with `Ctrl+C`, or `lsof -ti tcp:5173 | xargs kill`.
   the light/dark hours in `assets/theme-boot.js` (published as `data-light-from`
   / `data-light-until` on `<html>`), and the terminal size is the
   `.title-size` span in the title markup (the `80×24` there is the no-JS value).
-  Dock icon keys are explicit `data-icon` attributes on the nav links.
 - **`sitemap.xml`**: bump `lastmod` for changed pages. `githooks/pre-commit`
   does it automatically once enabled with `git config core.hooksPath githooks`
   (the hook also scans staged lines for secrets).
