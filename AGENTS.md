@@ -39,8 +39,10 @@ server works. A server is required for a faithful preview: routes in
   `assets/liquid-glass.js`; refraction is enabled only when `CSS.supports()`
   accepts an SVG filter in `backdrop-filter` and a Blink guard is present
   (WebKit/Gecko parse the syntax but do not render it), otherwise the blur
-  fallback is used. The menu bar keeps its CSS glass layer and the wallpaper
-  uses the `assets/noise.png` grain tile plus two soft glow gradients.
+  fallback is used. Refraction is also skipped for coarse/no-hover pointers and
+  when reduced-motion or reduced-transparency is requested. The menu bar keeps
+  its CSS glass layer and the wallpaper uses the `assets/noise.png` grain tile
+  plus two soft glow gradients.
 - **Icons**: the favicon is the terminal prompt (`>_`) on a soft-slate squircle;
   `apple-touch-icon.png` is the full-bleed square version for iOS, which applies
   its own mask. The favicon uses the dark-theme soft-slate palette.

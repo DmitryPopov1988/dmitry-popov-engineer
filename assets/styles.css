@@ -40,7 +40,7 @@
   --border: light-dark(#d0d7de, #30363d);
   --text: light-dark(#1f2328, #c9d1d9);
   --muted: light-dark(#4b5563, #a7b3c2);
-  --prompt: light-dark(#116329, #7ee787);
+  --prompt: light-dark(#0d5a24, #7ee787);
   --link: light-dark(#0969da, #58a6ff);
   --key: var(--link);
   --string: var(--muted);
@@ -1003,11 +1003,12 @@ body.dock .site-nav.dock-glass .dock-lens {
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     inset 0 -1px 0 rgba(0, 0, 0, 0.12);
   pointer-events: none;
+  opacity: 1;
   transition:
     transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
     width 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-body.dock .site-nav.dock-glass:not(.is-ready) .dock-lens { transition: none; }
+body.dock .site-nav.dock-glass:not(.is-ready) .dock-lens { transition: none; opacity: 0; }
 
 body.dock .site-nav.dock-glass .dock-link {
   position: relative;
@@ -1026,9 +1027,7 @@ body.dock .site-nav.dock-glass .dock-link {
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
-  transition:
-    color 0.2s ease,
-    transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition: color 0.2s ease;
 }
 body.dock .site-nav.dock-glass .dock-link:hover,
 body.dock .site-nav.dock-glass .dock-link:focus-visible { color: var(--text); }
@@ -1039,11 +1038,29 @@ body.dock .site-nav.dock-glass .dock-link[aria-current="page"]::before {
   color: var(--prompt);
   opacity: 0.9;
 }
+body.dock .site-nav.dock-glass .dock-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+  opacity: 0.75;
+}
+.dock-cv-icon {
+  width: 12px;
+  height: 12px;
+  margin-left: 0.35em;
+  vertical-align: -1px;
+  flex: 0 0 auto;
+}
 body.dock .site-nav.dock-glass .dock-link:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
-body.dock .site-nav.dock-glass .dock-link:active { transform: scale(1.05); }
 
 body.dock .site-nav.dock-glass .dock-sep {
   display: block;
@@ -1082,14 +1099,11 @@ body.dock .site-nav.dock-glass .dock-sep {
 @media (prefers-reduced-motion: reduce) {
   body.dock .site-nav.dock-glass .dock-lens,
   body.dock .site-nav.dock-glass .dock-link { transition: none; }
-  body.dock .site-nav.dock-glass .dock-link:active { transform: none; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   body.dock .site-nav.dock-glass {
-    background: var(--panel);
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
   body.dock .site-nav.dock-glass .dock-lens {

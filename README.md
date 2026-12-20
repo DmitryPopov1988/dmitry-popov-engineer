@@ -55,10 +55,12 @@ The page is a macOS-style desktop: a theme-aware wallpaper with grain and two
 soft glows, a menu bar (Apple, Terminal, File/View/Help, live clock), and a
 glass capsule dock with text links, a sliding active lens and a separate CV
 action. `assets/desktop.js` injects the menu bar and activates the dock;
-`assets/dock.js` animates the lens and, on browsers with SVG backdrop-filter
-support, adds refraction via [rizroze/liquid-glass](https://github.com/rizroze/liquid-glass)
-(MIT; notice embedded in `assets/liquid-glass.js`). Other browsers keep the
-blur fallback. Without JavaScript the nav stays a plain row of links and the
+`assets/dock.js` animates the lens and, on fine-hover browsers with SVG
+backdrop-filter support, adds refraction via
+[rizroze/liquid-glass](https://github.com/rizroze/liquid-glass) (MIT; notice
+embedded in `assets/liquid-glass.js`). Coarse pointers, reduced motion,
+reduced transparency and unsupported browsers keep the blur fallback.
+Without JavaScript the nav stays a plain row of links and the
 menu bar is absent. The terminal fills the space between menu bar and dock, so
 only the screen itself scrolls.
 
@@ -124,7 +126,8 @@ from `main` (root):
   visually hidden `#terminal-status` region.
 - `prefers-reduced-motion` skips typing and the blinking cursor; dock
   transitions are disabled.
-- `prefers-reduced-transparency` makes the dock opaque.
+- `prefers-reduced-transparency` makes the dock nearly opaque while keeping
+  the ordinary blur.
 - Focus-visible outlines on links; decorative chrome is `aria-hidden`.
 
 ## License
