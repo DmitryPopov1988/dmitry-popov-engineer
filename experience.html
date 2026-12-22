@@ -101,13 +101,12 @@
   </noscript>
 
   <nav class="site-nav dock-glass" aria-label="Primary">
-    <span class="dock-lens" aria-hidden="true"></span>
-    <a class="dock-link" href="/">whoami</a>
-    <a class="dock-link" href="experience.html" aria-current="page">experience</a>
-    <a class="dock-link" href="projects.html">projects</a>
-    <a class="dock-link" href="contact.html">contact</a>
+    <a class="dock-item" href="/" data-icon="whoami" aria-label="whoami"><span class="dock-tip" aria-hidden="true">whoami</span></a>
+    <a class="dock-item" href="experience.html" data-icon="experience" aria-label="experience" aria-current="page"><span class="dock-tip" aria-hidden="true">experience</span></a>
+    <a class="dock-item" href="projects.html" data-icon="projects" aria-label="projects"><span class="dock-tip" aria-hidden="true">projects</span></a>
+    <a class="dock-item" href="contact.html" data-icon="contact" aria-label="contact"><span class="dock-tip" aria-hidden="true">contact</span></a>
     <span class="dock-sep" aria-hidden="true"></span>
-    <a class="dock-link" href="assets/cv.pdf" download="Dmitry_Popov_CV.pdf">cv<svg class="dock-cv-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v6.2M3.4 5.5 6 8.1l2.6-2.6M2 10.2h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="dock-item dock-cv" href="assets/cv.pdf" download="Dmitry_Popov_CV.pdf" data-icon="cv" aria-label="Download CV"><span class="dock-tip" aria-hidden="true">CV</span></a>
   </nav>
 
   <script src="assets/terminal.js"></script>

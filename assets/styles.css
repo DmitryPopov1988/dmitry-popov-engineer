@@ -23,11 +23,15 @@
      --dock-bottom adds the iPhone home-indicator inset. */
   --menubar-h: 28px;
   --dock-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  --dock-height: 44px;
-  --dock-pad-top: 6px;
-  --dock-pad-bottom: 6px;
-  --dock-pad-x: 6px;
+  --dock-height: 64px;
+  --dock-icon-size: 56px;
+  --dock-pad-top: 8px;
+  --dock-pad-bottom: 8px;
+  --dock-pad-x: 10px;
   --dock-border: 1px;
+  --dock-item-width: 66px;
+  --dock-item-gap: 6px;
+  --dock-radius: 30px;
   --dock-gap: var(--menubar-gap);
   --zoom-gap: var(--menubar-gap);
 
@@ -213,7 +217,7 @@ body.is-paused .terminal .visually-hidden {
   font-family: inherit;
 }
 
-.dock-link {
+.dock-item {
   color: var(--muted);
   text-decoration: none;
   padding: 6px 12px;
@@ -224,31 +228,22 @@ body.is-paused .terminal .visually-hidden {
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
-.dock-link:hover,
-.dock-link:focus-visible {
+.dock-item:hover,
+.dock-item:focus-visible {
   color: var(--text);
   border-color: var(--prompt);
   background: var(--panel-2);
   outline: none;
 }
 
-.dock-link[aria-current="page"] {
+.dock-item[aria-current="page"] {
   color: var(--text);
   border-color: var(--prompt);
   background: var(--panel-2);
 }
 
-.dock-link[aria-current="page"]::before {
-  content: ">";
-  margin-right: 0.35em;
-  color: var(--prompt);
-  opacity: 1;
-}
-
-.dock-lens,
-.dock-sep {
-  display: none;
-}
+.dock-tip { white-space: nowrap; }
+.dock-sep { display: none; }
 
 .topbar {
   position: relative;
@@ -547,6 +542,16 @@ a.terminal-link:focus-visible {
 
 /* Mobile tweaks */
 @media (max-width: 600px) {
+  :root {
+    --dock-height: 58px;
+    --dock-icon-size: 46px;
+    --dock-pad-top: 6px;
+    --dock-pad-bottom: 6px;
+    --dock-pad-x: 8px;
+    --dock-item-width: 50px;
+    --dock-item-gap: 2px;
+    --dock-radius: 25px;
+  }
   body {
     padding: 12px 8px;
     align-items: stretch;
@@ -570,7 +575,7 @@ a.terminal-link:focus-visible {
     font-size: 12px;
     gap: 5px;
   }
-  .dock-link {
+  .dock-item {
     padding: 5px 10px;
   }
   html,
@@ -968,117 +973,163 @@ body.dock .site-nav.dock-glass {
   max-width: calc(100vw - 16px);
   display: flex;
   flex-wrap: nowrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  gap: 2px;
+  gap: var(--dock-item-gap);
   padding: var(--dock-pad-top) var(--dock-pad-x) var(--dock-pad-bottom);
-  border-radius: 999px;
+  border-radius: var(--dock-radius);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 40%),
-    color-mix(in srgb, var(--panel) 46%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.7);
-  backdrop-filter: blur(16px) saturate(1.7);
-  border: var(--dock-border) solid color-mix(in srgb, var(--border) 72%, transparent);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 48%),
+    color-mix(in srgb, var(--panel) 36%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8);
+  backdrop-filter: blur(18px) saturate(1.8);
+  border: var(--dock-border) solid color-mix(in srgb, var(--border) 46%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-    0 14px 34px light-dark(rgba(31, 35, 40, 0.2), rgba(0, 0, 0, 0.45));
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 18px 48px light-dark(rgba(31, 35, 40, 0.18), rgba(0, 0, 0, 0.42));
   z-index: 61;
   font-family: "JetBrains Mono", "SF Mono", monospace;
-  font-size: 13px;
   overflow: visible;
 }
 
-body.dock .site-nav.dock-glass .dock-lens {
-  display: block;
+body.dock .site-nav.dock-glass::before {
+  content: "";
   position: absolute;
-  top: var(--dock-pad-top);
-  bottom: var(--dock-pad-bottom);
-  left: 0;
-  width: var(--dock-lens-w, 0px);
-  transform: translateX(var(--dock-lens-x, 0px));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--text) 10%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  inset: 1px;
+  border-radius: inherit;
   pointer-events: none;
-  opacity: 1;
-  transition:
-    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1),
-    width 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+  background:
+    radial-gradient(80% 140% at 50% 0%, rgba(255, 255, 255, 0.32), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 38%);
+  mix-blend-mode: screen;
+  opacity: 0.82;
+  z-index: 0;
 }
-body.dock .site-nav.dock-glass:not(.is-ready) .dock-lens { transition: none; opacity: 0; }
 
-body.dock .site-nav.dock-glass .dock-link {
+body.dock .site-nav.dock-glass .dock-item {
   position: relative;
   z-index: 1;
-  display: inline-flex;
+  width: var(--dock-item-width);
+  height: var(--dock-height);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: var(--dock-height);
-  padding: 0 clamp(2px, 0.95vw, 14px);
+  justify-content: flex-start;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
   background: transparent;
   color: var(--muted);
-  font: 400 clamp(11px, 2.9vw, 14px) / 1 "JetBrains Mono", "SF Mono", monospace;
-  line-height: 1;
-  white-space: nowrap;
   text-decoration: none;
-  transition: color 0.2s ease;
+  outline: none;
 }
-body.dock .site-nav.dock-glass .dock-link:hover,
-body.dock .site-nav.dock-glass .dock-link:focus-visible { color: var(--text); }
-body.dock .site-nav.dock-glass .dock-link[aria-current="page"] { color: var(--text); }
-body.dock .site-nav.dock-glass .dock-link[aria-current="page"]::before {
-  content: ">";
-  margin-right: 0.35em;
-  color: var(--prompt);
-  opacity: 0.9;
+
+body.dock .site-nav.dock-glass .dock-glyph {
+  width: var(--dock-icon-size);
+  height: var(--dock-icon-size);
+  flex: 0 0 auto;
+  display: block;
+  filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.32)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+  transform-origin: bottom center;
+  transform: scale(var(--dock-scale, 1));
+  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+  will-change: transform;
 }
-body.dock .site-nav.dock-glass .dock-link[aria-current="page"]::after {
+
+body.dock .site-nav.dock-glass .dock-item:hover,
+body.dock .site-nav.dock-glass .dock-item:focus-visible { z-index: 4; }
+
+body.dock .site-nav.dock-glass .dock-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 20px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  font: 500 12px/1.1 "JetBrains Mono", "SF Mono", monospace;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+body.dock .site-nav.dock-glass .dock-item:hover .dock-tip,
+body.dock .site-nav.dock-glass .dock-item:focus-visible .dock-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* If the icon module has not rendered yet (or failed), keep the five
+   text labels visible and focusable instead of leaving an empty capsule. */
+body.dock .site-nav.dock-glass:not(.has-icons) .dock-glyph { display: none; }
+body.dock .site-nav.dock-glass:not(.has-icons) .dock-item { justify-content: center; }
+body.dock .site-nav.dock-glass:not(.has-icons) .dock-tip {
+  position: static;
+  transform: none;
+  opacity: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+  font: 500 11px/1.1 "JetBrains Mono", "SF Mono", monospace;
+  color: var(--text);
+}
+body.dock .site-nav.dock-glass:not(.has-icons) .dock-item:hover .dock-tip,
+body.dock .site-nav.dock-glass:not(.has-icons) .dock-item:focus-visible .dock-tip {
+  transform: none;
+  opacity: 1;
+}
+body.dock .site-nav.dock-glass:not(.has-icons) .dock-item:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* After restoring from BFCache the pointer can still be parked on an icon
+   without firing pointermove; wait for fresh input before showing hover UI. */
+body.dock .site-nav.dock-glass.is-restored .dock-item:hover .dock-tip {
+  opacity: 0;
+  transform: translateX(-50%) translateY(4px);
+}
+
+body.dock .site-nav.dock-glass .dock-item[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 4px;
+  bottom: 2px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--text);
   transform: translateX(-50%);
-  opacity: 0.75;
+  opacity: 0.85;
 }
-.dock-cv-icon {
-  width: 12px;
-  height: 12px;
-  margin-left: 0.35em;
-  vertical-align: -1px;
-  flex: 0 0 auto;
-}
-body.dock .site-nav.dock-glass .dock-link:focus-visible {
+
+body.dock .site-nav.dock-glass .dock-item:focus-visible .dock-glyph {
   outline: 2px solid var(--link);
   outline-offset: 2px;
+  border-radius: 12px;
 }
 
 body.dock .site-nav.dock-glass .dock-sep {
   display: block;
+  align-self: center;
   flex: 0 0 auto;
   width: 1px;
-  height: 20px;
+  height: 38px;
   margin: 0 4px;
   background: color-mix(in srgb, var(--text) 18%, transparent);
 }
 
 @media (max-width: 600px) {
-  :root {
-    --dock-pad-top: 5px;
-    --dock-pad-bottom: 5px;
-  }
-  body.dock .site-nav.dock-glass { gap: 0; padding: 5px; }
-  body.dock .site-nav.dock-glass .dock-link { padding: 0 3px; }
-  body.dock .site-nav.dock-glass .dock-sep { margin: 0 2px; }
+  body.dock .site-nav.dock-glass .dock-tip { bottom: calc(100% + 15px); }
+  body.dock .site-nav.dock-glass .dock-item[aria-current="page"]::after { bottom: 1px; }
   .menubar .menu,
   .menubar .app-name {
     display: none;
@@ -1097,8 +1148,9 @@ body.dock .site-nav.dock-glass .dock-sep {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.dock .site-nav.dock-glass .dock-lens,
-  body.dock .site-nav.dock-glass .dock-link { transition: none; }
+  body.dock .site-nav.dock-glass .dock-glyph,
+  body.dock .site-nav.dock-glass .dock-tip { transition: none; }
+  body.dock .site-nav.dock-glass .dock-glyph { will-change: auto; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -1106,7 +1158,5 @@ body.dock .site-nav.dock-glass .dock-sep {
     background: color-mix(in srgb, var(--panel) 92%, transparent);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
-  body.dock .site-nav.dock-glass .dock-lens {
-    background: color-mix(in srgb, var(--text) 12%, transparent);
-  }
+  body.dock .site-nav.dock-glass::before { opacity: 0; }
 }

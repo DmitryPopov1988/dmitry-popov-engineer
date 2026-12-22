@@ -32,11 +32,14 @@ server works. A server is required for a faithful preview: routes in
   lives under `body.dock`, so without JS the nav stays a plain row of text
   chips. The menu bar is `position: fixed`; the terminal's reserved space comes
   from the `--menubar-h`, `--menubar-gap`, `--dock-*` and `--zoom-gap` custom
-  properties in `styles.css` (`--dock-height` is the item height).
-  The dock is a glass capsule of text links (`.site-nav.dock-glass` /
-  `.dock-link`) with a sliding lens and a separated CV action. `assets/dock.js`
-  positions the lens and initializes `createLiquidGlass` from the vendored MIT
-  `assets/liquid-glass.js`; refraction is enabled only when `CSS.supports()`
+  properties in `styles.css` (`--dock-height` is the item height,
+  `--dock-icon-size` the icon size).
+  The dock is a glass capsule of five app-style icon links (`.site-nav.dock-glass` /
+  `.dock-item`) with hover tooltips, a page dot and a separated CV action.
+  `assets/dock.js` injects icons from `assets/dock-icons.js`, runs pointer-only
+  gaussian magnification (transform only), and initializes `createLiquidGlass`
+  from the vendored MIT `assets/liquid-glass.js`; refraction is enabled only
+  when `CSS.supports()`
   accepts an SVG filter in `backdrop-filter` and a Blink guard is present
   (WebKit/Gecko parse the syntax but do not render it), otherwise the blur
   fallback is used. Refraction is also skipped for coarse/no-hover pointers and

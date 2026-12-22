@@ -11,7 +11,7 @@ prompt doubles as navigation.
 ├── index.html, experience.html, projects.html, contact.html, 404.html
 ├── assets/
 │   ├── styles.css, theme-boot.js
-│   ├── terminal.js, desktop.js, dock.js, liquid-glass.js
+│   ├── terminal.js, desktop.js, dock.js, dock-icons.js, liquid-glass.js
 │   ├── og*.svg / og*.png, cv.html / cv.pdf
 │   ├── favicon.svg, apple-touch-icon.png, manifest.webmanifest
 │   └── fonts/, noise.png
@@ -53,14 +53,15 @@ minute boundary. There is no manual switch and nothing is persisted.
 
 The page is a macOS-style desktop: a theme-aware wallpaper with grain and two
 soft glows, a menu bar (Apple, Terminal, File/View/Help, live clock), and a
-glass capsule dock with text links, a sliding active lens and a separate CV
-action. `assets/desktop.js` injects the menu bar and activates the dock;
-`assets/dock.js` animates the lens and, on fine-hover browsers with SVG
-backdrop-filter support, adds refraction via
+glass capsule dock of five original app-style icons with hover tooltips, a
+page dot and a separate CV action. `assets/desktop.js` injects the menu bar
+and activates the dock; `assets/dock.js` injects the icons from
+`assets/dock-icons.js`, runs pointer-only gaussian magnification and, on
+fine-hover browsers with SVG backdrop-filter support, adds refraction via
 [rizroze/liquid-glass](https://github.com/rizroze/liquid-glass) (MIT; notice
 embedded in `assets/liquid-glass.js`). Coarse pointers, reduced motion,
 reduced transparency and unsupported browsers keep the blur fallback.
-Without JavaScript the nav stays a plain row of links and the
+Without JavaScript the nav stays a plain row of text chips and the
 menu bar is absent. The terminal fills the space between menu bar and dock, so
 only the screen itself scrolls.
 
@@ -125,7 +126,7 @@ from `main` (root):
 - Terminal output is a `role="log"` live region; status announcements use the
   visually hidden `#terminal-status` region.
 - `prefers-reduced-motion` skips typing and the blinking cursor; dock
-  transitions are disabled.
+  magnification and transitions are disabled.
 - `prefers-reduced-transparency` makes the dock nearly opaque while keeping
   the ordinary blur.
 - Focus-visible outlines on links; decorative chrome is `aria-hidden`.
