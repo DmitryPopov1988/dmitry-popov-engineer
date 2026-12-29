@@ -992,6 +992,8 @@ body.dock .site-nav.dock-glass {
   z-index: 61;
   font-family: "JetBrains Mono", "SF Mono", monospace;
   overflow: visible;
+  transition: padding-left 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-right 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.dock .site-nav.dock-glass::before {
@@ -1023,6 +1025,7 @@ body.dock .site-nav.dock-glass .dock-item {
   color: var(--muted);
   text-decoration: none;
   outline: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.dock .site-nav.dock-glass .dock-glyph {
@@ -1033,7 +1036,7 @@ body.dock .site-nav.dock-glass .dock-glyph {
   filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.32)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
   transform-origin: bottom center;
   transform: scale(var(--dock-scale, 1));
-  transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -1098,17 +1101,29 @@ body.dock .site-nav.dock-glass.is-restored .dock-item:hover .dock-tip {
   transform: translateX(-50%) translateY(4px);
 }
 
+body.dock .site-nav.dock-glass .dock-item[data-icon="whoami"] {
+  --dock-dot: light-dark(#3d6494, #b7cceb);
+}
+body.dock .site-nav.dock-glass .dock-item[data-icon="experience"] {
+  --dock-dot: light-dark(#8a6842, #e6d0ae);
+}
+body.dock .site-nav.dock-glass .dock-item[data-icon="projects"] {
+  --dock-dot: light-dark(#3f6b4c, #b7d8be);
+}
+body.dock .site-nav.dock-glass .dock-item[data-icon="contact"] {
+  --dock-dot: light-dark(#6d548c, #d4c4e4);
+}
 body.dock .site-nav.dock-glass .dock-item[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 2px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--text);
+  bottom: -5px;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--dock-dot, var(--text));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--dock-dot, var(--text)) 75%, transparent);
   transform: translateX(-50%);
-  opacity: 0.85;
 }
 
 body.dock .site-nav.dock-glass .dock-item:focus-visible .dock-glyph {
@@ -1125,11 +1140,19 @@ body.dock .site-nav.dock-glass .dock-sep {
   height: 38px;
   margin: 0 4px;
   background: color-mix(in srgb, var(--text) 18%, transparent);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.dock .site-nav.dock-glass.is-magnifying,
+body.dock .site-nav.dock-glass.is-magnifying .dock-item,
+body.dock .site-nav.dock-glass.is-magnifying .dock-sep,
+body.dock .site-nav.dock-glass.is-magnifying .dock-glyph {
+  transition: none;
 }
 
 @media (max-width: 600px) {
   body.dock .site-nav.dock-glass .dock-tip { bottom: calc(100% + 15px); }
-  body.dock .site-nav.dock-glass .dock-item[aria-current="page"]::after { bottom: 1px; }
+  body.dock .site-nav.dock-glass .dock-item[aria-current="page"]::after { bottom: -3px; }
   .menubar .menu,
   .menubar .app-name {
     display: none;
@@ -1149,7 +1172,9 @@ body.dock .site-nav.dock-glass .dock-sep {
 
 @media (prefers-reduced-motion: reduce) {
   body.dock .site-nav.dock-glass .dock-glyph,
-  body.dock .site-nav.dock-glass .dock-tip { transition: none; }
+  body.dock .site-nav.dock-glass .dock-tip,
+  body.dock .site-nav.dock-glass .dock-item,
+  body.dock .site-nav.dock-glass .dock-sep { transition: none; }
   body.dock .site-nav.dock-glass .dock-glyph { will-change: auto; }
 }
 
