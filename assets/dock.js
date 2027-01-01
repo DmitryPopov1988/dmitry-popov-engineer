@@ -18,7 +18,7 @@ const MAGNIFY = {
 const GLASS = {
   borderRadius: 30,
   scale: -80,
-  aberration: [0, 7, 14],
+  aberration: [0, 0, 0],
   border: 0.08,
   blur: 10,
   saturation: 1.6,
